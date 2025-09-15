@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        - GITHUB_TOKEN=${GITHUB_TOKEN}
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./database/results.db:/app/database/results.db
+      - ./wordlists:/app/wordlists
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    command: python3 server/app.py
